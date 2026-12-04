@@ -1,15 +1,18 @@
 class Solution {
     public void moveZeroes(int[] nums) {
-        int cur=0;
-        if(nums.length==1){
-            return;
-        }
-        for(int trav=0;trav<nums.length;trav++){
-            if(nums[trav]!=0){
-                int temp=nums[cur];
-                nums[cur]=nums[trav];
+        int trav=0;
+        for(int i=0;i<nums.length;i++){
+            if(nums[trav]==0 && nums[i]==0){
+                continue;
+            }
+            else if(nums[trav]==0 && nums[i]!=0){
+                int temp=nums[i];
+                nums[i]=nums[trav];
                 nums[trav]=temp;
-                cur++;
+                trav++;
+            }
+            else{
+                trav++;
             }
         }
     }
