@@ -7,6 +7,9 @@ class Solution {
             if(iterate.toString().equals(s)){
                 return true;
             }
+            if (iterate.length() > s.length()) {
+                return false;
+            }
         }
         return false;
     }
